@@ -1,0 +1,60 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.yashika.neongrid'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+def gdxVersion = '1.12.1'
+
+dependencies {
+    implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['src/main/java']
+        resources.srcDirs = ['src/main/resources']
+    }
+}
+
+application {
+    mainClass = 'com.yashika.neongrid.client.DesktopLauncher'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+task runServer(type: JavaExec) {
+    group = 'application'
+    description = 'Runs the NeonGrid Server'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.yashika.neongrid.server.ServerLauncher'
+}
+
+task runClient1(type: JavaExec) {
+    group = 'application'
+    description = 'Runs Client 1'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.yashika.neongrid.client.DesktopLauncher'
+    args = ["--window-x", "100", "--window-y", "100"]
+}
+
+task runClient2(type: JavaExec) {
+    group = 'application'
+    description = 'Runs Client 2'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.yashika.neongrid.client.DesktopLauncher'
+    args = ["--window-x", "900", "--window-y", "100"]
+}
